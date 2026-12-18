@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>शुभ विवाह | इंजी. भारती (भूमि) संग इंजी. शुभम (चेतन)</title>
+    <meta name="description" content="लोधी परिवार का स्नेहिल आमंत्रण — सौ. कां. इंजी. भारती (भूमि) संग चि. इंजी. शुभम (चेतन), मंगलवार 19 जनवरी 2027, लीलावती मैरिज गार्डन, भोपाल (म.प्र.)">
+
+    <!-- Open Graph / WhatsApp Preview Meta Tags -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="भारती (भूमि) संग शुभम (चेतन) — शुभ विवाह निमंत्रण">
+    <meta property="og:description" content="लोधी परिवार का स्नेहिल आमंत्रण | मंगलवार, 19 जनवरी 2027 | लीलावती मैरिज गार्डन, भोपाल (म.प्र.)">
+    <meta property="og:image" content="https://placehold.co/1200x630/3A030B/F3D87B?text=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80+%E0%A4%B8%E0%A4%82%E0%A4%97+%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%AE">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Three.js for 3D ambient particles -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Google Fonts for authentic Royal Devanagari & Calligraphy -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Rozha+One&family=Yatra+One&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            maroon: '#3A030B',
+                            crimson: '#5B0A16',
+                            deep: '#240106',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D87B',
+                            goldDark: '#9A7B1C',
+                            ivory: '#FDF8EC',
+                            cream: '#F5EAD1'
+                        }
+                    },
+                    fontFamily: {
+                        rozha: ['"Rozha One"', 'serif'],
+                        yatra: ['"Yatra One"', 'cursive'],
+                        hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+                        'shimmer': 'shimmer 3s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGold: {
+                            '0%, 100%': { boxShadow: '0 0 15px rgba(212, 175, 55, 0.25)' },
+                            '50%': { boxShadow: '0 0 30px rgba(243, 216, 123, 0.55)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #240106;
+            background-image: radial-gradient(circle at 50% 0%, #6B0D1B 0%, #3A030B 45%, #240106 100%);
+            color: #FDF8EC;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .velvet-pattern {
+            background-image: radial-gradient(rgba(212, 175, 55, 0.08) 1px, transparent 1px),
+                              radial-gradient(rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #F3D87B 0%, #D4AF37 35%, #FFF2B2 50%, #B88E1F 75%, #F3D87B 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        .royal-card {
+            background: linear-gradient(145deg, rgba(91, 10, 22, 0.72) 0%, rgba(45, 3, 9, 0.88) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(243, 216, 123, 0.3);
+            transition: transform 0.25s ease-out, box-shadow 0.3s ease;
+            transform-style: preserve-3d;
+        }
+
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Opening Curtain Overlay */
+        #opening-curtain {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            background: radial-gradient(circle at 50% 40%, #6B0D1B 0%, #3A030B 55%, #1A0104 100%);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        #opening-curtain.opened {
+            opacity: 0;
+            transform: scale(1.06);
+            pointer-events: none;
+        }
+
+        /* Golden Wax Seal */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #FFF2B2, #D4AF37 55%, #8A6A12 100%);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+        }
+
+        /* Top Scroll Progress Bar with Glowing Diya Dot */
+        #progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(36, 1, 6, 0.8);
+            z-index: 50;
+        }
+        #progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #9A7B1C, #D4AF37, #F3D87B);
+            position: relative;
+        }
+        #progress-dot {
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #FFF2B2;
+            box-shadow: 0 0 10px #F3D87B, 0 0 18px #D4AF37;
+        }
+
+        /* Accordion Styling */
+        details.royal-accordion > summary {
+            list-style: none;
+            cursor: pointer;
+        }
+        details.royal-accordion > summary::-webkit-details-marker {
+            display: none;
+        }
+        details.royal-accordion[open] summary .chevron {
+            transform: rotate(180deg);
+        }
+
+        /* Scratch Card */
+        #scratch-container {
+            position: relative;
+            width: 100%;
+            max-width: 320px;
+            height: 92px;
+            margin: 0 auto;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 2px solid rgba(212, 175, 55, 0.7);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="velvet-pattern relative min-h-screen selection:bg-royal-gold selection:text-royal-deep">
+
+    <!-- Top Golden Scroll Progress Bar with Glowing Diya Dot -->
+    <div id="progress-container">
+        <div id="progress-bar">
+            <div id="progress-dot"></div>
+        </div>
+    </div>
+
+    <!-- Trusted Royal Opening Curtain Overlay -->
+    <div id="opening-curtain" class="flex flex-col items-center justify-center text-center px-6 velvet-pattern">
+        <!-- Crisp Golden Ganesh Ji Medallion -->
+        <div class="w-24 h-24 rounded-full bg-royal-maroon border-2 border-royal-gold flex items-center justify-center shadow-[0_0_30px_rgba(212,175,55,0.45)] mb-4 animate-float-slow">
+            <svg class="w-16 h-16 text-royal-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M50 18 C42 18, 36 25, 36 34 C36 42, 41 48, 49 49"/>
+                <path d="M50 18 C58 18, 64 25, 64 34 C64 42, 59 48, 51 49"/>
+                <path d="M36 29 C24 27, 17 36, 20 47 C22 55, 30 58, 37 52"/>
+                <path d="M64 29 C76 27, 83 36, 80 47 C78 55, 70 58, 63 52"/>
+                <path d="M50 45 C47 56, 46 68, 52 75 C57 81, 66 77, 65 69 C64 63, 57 63, 55 68"/>
+                <path d="M38 18 L50 8 L62 18 Z" fill="currentColor" stroke="none"/>
+                <circle cx="50" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                <circle cx="43" cy="34" r="1.8" fill="currentColor" stroke="none"/>
+                <circle cx="57" cy="34" r="1.8" fill="currentColor" stroke="none"/>
+                <path d="M34 83 C43 79, 57 79, 66 83"/>
+            </svg>
+        </div>
+
+        <p class="font-yatra text-royal-goldLight text-2xl tracking-wide mb-2">॥ श्री गणेशाय नमः ॥</p>
+        <p class="text-sm text-royal-cream/90 tracking-wider font-semibold mb-1">लोधी परिवार का स्नेहिल आमंत्रण</p>
+        <h2 class="font-rozha text-3xl sm:text-4xl text-gold-gradient my-2">इंजी. भारती (भूमि) संग इंजी. शुभम (चेतन)</h2>
+        <p class="text-xs text-royal-goldLight/80 mb-8">मंगलवार, 19 जनवरी 2027 • भोपाल (म.प्र.)</p>
+
+        <!-- Golden Embossed Wax Seal Button -->
+        <button onclick="openInvitation()" class="wax-seal w-32 h-32 rounded-full flex flex-col items-center justify-center text-royal-deep font-bold hover:scale-105 active:scale-95 transition-transform border-4 border-royal-goldLight/70">
+            <span class="font-yatra text-2xl leading-none">B & S</span>
+            <span class="text-[11px] mt-1.5 font-extrabold tracking-wide border-t border-royal-deep/30 pt-1">निमंत्रण खोलें</span>
+        </button>
+        <p class="text-[11px] text-royal-cream/70 mt-4 animate-pulse">कार्ड खोलने के लिए ऊपर टैप करें</p>
+    </div>
+
+    <!-- Floating Utility Bar (Auto-Scroll + Music Toggle) -->
+    <div class="fixed bottom-4 right-4 z-40 flex items-center gap-2">
+        <button id="auto-scroll-btn" onclick="toggleAutoScroll()" class="bg-royal-maroon/90 backdrop-blur-md border border-royal-gold/60 text-royal-goldLight px-3.5 py-2 rounded-full text-xs font-semibold shadow-lg flex items-center gap-1.5 hover:bg-royal-gold hover:text-royal-deep transition-colors">
+            <span id="auto-scroll-icon">▶</span>
+            <span id="auto-scroll-text">कहानी देखें</span>
+        </button>
+        <button id="music-btn" onclick="toggleMusic()" aria-label="संगीत चालू/बंद करें" class="w-9 h-9 rounded-full bg-royal-maroon/90 backdrop-blur-md border border-royal-gold/60 text-royal-goldLight flex items-center justify-center shadow-lg hover:bg-royal-gold hover:text-royal-deep transition-colors text-sm">
+            🔇
+        </button>
+    </div>
+
+    <!-- Fixed 3D Three.js Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Main Scrollable Container -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center py-10 relative">
+            
+            <!-- Crisp Golden Ganesh Ji Medallion -->
+            <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-royal-maroon/90 border-2 border-royal-gold flex items-center justify-center shadow-[0_0_25px_rgba(212,175,55,0.4)] animate-float-slow mb-3">
+                <svg class="w-14 h-14 sm:w-16 sm:h-16 text-royal-goldLight" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M50 18 C42 18, 36 25, 36 34 C36 42, 41 48, 49 49"/>
+                    <path d="M50 18 C58 18, 64 25, 64 34 C64 42, 59 48, 51 49"/>
+                    <path d="M36 29 C24 27, 17 36, 20 47 C22 55, 30 58, 37 52"/>
+                    <path d="M64 29 C76 27, 83 36, 80 47 C78 55, 70 58, 63 52"/>
+                    <path d="M50 45 C47 56, 46 68, 52 75 C57 81, 66 77, 65 69 C64 63, 57 63, 55 68"/>
+                    <path d="M38 18 L50 8 L62 18 Z" fill="currentColor" stroke="none"/>
+                    <circle cx="50" cy="27" r="2.2" fill="currentColor" stroke="none"/>
+                    <circle cx="43" cy="34" r="1.8" fill="currentColor" stroke="none"/>
+                    <circle cx="57" cy="34" r="1.8" fill="currentColor" stroke="none"/>
+                    <path d="M34 83 C43 79, 57 79, 66 83"/>
+                </svg>
+            </div>
+
+            <p class="font-yatra text-royal-goldLight text-xl sm:text-2xl tracking-wide drop-shadow-md">
+                ॥ श्री गणेशाय नमः ॥
+            </p>
+            <p class="text-xs sm:text-sm text-royal-cream/90 mt-2 max-w-md leading-relaxed font-medium">
+                वक्रतुण्ड महाकाय, सूर्य कोटि समप्रभः।<br>
+                निर्विघ्नं कुरूमे देव, सर्व कार्येषु सर्वदा॥
+            </p>
+
+            <div class="flex items-center justify-center gap-3 my-5 w-full max-w-xs">
+                <div class="h-px bg-gradient-to-r from-transparent to-royal-gold flex-1"></div>
+                <span class="text-royal-gold text-lg">❖</span>
+                <div class="h-px bg-gradient-to-l from-transparent to-royal-gold flex-1"></div>
+            </div>
+
+            <div class="inline-block px-4 py-1 rounded-full border border-royal-gold/50 bg-royal-maroon/70 backdrop-blur-sm mb-4">
+                <p class="text-xs sm:text-sm text-royal-goldLight font-semibold tracking-wider">
+                    || शुभ विवाह || — लोधी परिवार का स्नेहिल आमंत्रण
+                </p>
+            </div>
+
+            <!-- Bride & Groom Names Card -->
+            <div class="tilt-card royal-card rounded-3xl p-6 sm:p-10 w-full max-w-lg my-2 border-2 border-royal-gold/50 animate-pulse-gold relative overflow-hidden">
+                <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-royal-gold/70"></div>
+                <div class="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-royal-gold/70"></div>
+                <div class="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-royal-gold/70"></div>
+                <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-royal-gold/70"></div>
+
+                <h1 class="font-rozha text-4xl sm:text-5xl text-gold-gradient leading-tight py-1">
+                    सौ. कां. इंजी. भारती
+                </h1>
+                <p class="text-royal-cream/90 text-lg sm:text-xl font-medium -mt-1">(भूमि)</p>
+
+                <div class="flex items-center justify-center gap-4 my-3">
+                    <div class="h-px w-12 bg-royal-gold/60"></div>
+                    <span class="font-yatra text-2xl sm:text-3xl text-royal-goldLight px-2">संग</span>
+                    <div class="h-px w-12 bg-royal-gold/60"></div>
+                </div>
+
+                <h1 class="font-rozha text-4xl sm:text-5xl text-gold-gradient leading-tight py-1">
+                    चि. इंजी. शुभम
+                </h1>
+                <p class="text-royal-cream/90 text-lg sm:text-xl font-medium -mt-1">(चेतन)</p>
+            </div>
+
+            <!-- Scratch-to-Reveal Date Card -->
+            <div class="mt-6 w-full max-w-sm">
+                <p class="text-xs text-royal-goldLight mb-2">✨ शुभ तारीख देखने के लिए नीचे खुरचें (Scratch):</p>
+                <div id="scratch-container" class="bg-royal-ivory/10 backdrop-blur-md flex flex-col items-center justify-center">
+                    <div class="text-center px-3">
+                        <p class="text-lg sm:text-xl font-bold text-royal-goldLight">मंगलवार, 19 जनवरी 2027</p>
+                        <p class="text-xs text-royal-cream/85">(मिति पौष शुक्ल 12)</p>
+                    </div>
+                    <canvas id="scratch-canvas"></canvas>
+                </div>
+                <button onclick="revealDate()" class="mt-2 text-[11px] underline text-royal-goldLight/80 hover:text-royal-goldLight">
+                    सीधे देखें
+                </button>
+            </div>
+
+            <!-- Live Countdown Timer -->
+            <div class="grid grid-cols-4 gap-2 sm:gap-4 mt-5 w-full max-w-sm">
+                <div class="royal-card rounded-2xl p-2.5 sm:p-3 text-center">
+                    <span id="days" class="block font-serif text-2xl sm:text-3xl font-bold text-royal-goldLight">00</span>
+                    <span class="text-[11px] sm:text-xs text-royal-cream/80">दिन</span>
+                </div>
+                <div class="royal-card rounded-2xl p-2.5 sm:p-3 text-center">
+                    <span id="hours" class="block font-serif text-2xl sm:text-3xl font-bold text-royal-goldLight">00</span>
+                    <span class="text-[11px] sm:text-xs text-royal-cream/80">घंटे</span>
+                </div>
+                <div class="royal-card rounded-2xl p-2.5 sm:p-3 text-center">
+                    <span id="minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-royal-goldLight">00</span>
+                    <span class="text-[11px] sm:text-xs text-royal-cream/80">मिनट</span>
+                </div>
+                <div class="royal-card rounded-2xl p-2.5 sm:p-3 text-center">
+                    <span id="seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-royal-goldLight">00</span>
+                    <span class="text-[11px] sm:text-xs text-royal-cream/80">सेकंड</span>
+                </div>
+            </div>
+
+            <!-- Prominent Hero Action Buttons: Map Location + Save the Date -->
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <a href="https://maps.app.goo.gl/NDBPi5D8d2cAwwQYA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-royal-goldDark via-royal-gold to-royal-goldLight text-royal-deep font-bold px-5 py-2.5 rounded-full shadow-lg hover:scale-105 transition-transform text-xs sm:text-sm">
+                    <span>📍</span>
+                    <span>मैप पर लोकेशन देखें</span>
+                </a>
+                <button onclick="downloadICS()" class="inline-flex items-center justify-center gap-2 border border-royal-gold bg-royal-maroon/70 text-royal-goldLight font-semibold px-5 py-2.5 rounded-full hover:bg-royal-gold hover:text-royal-deep transition-colors text-xs sm:text-sm">
+                    <span>📅</span>
+                    <span>तारीख सेव करें</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 2. COUPLE & FAMILY DETAILS (वर-वधु परिचय) -->
+        <section id="couple" class="py-12 reveal">
+            <div class="text-center mb-8">
+                <span class="text-royal-gold text-xs tracking-widest uppercase font-semibold">MANGAL PARINAY</span>
+                <h2 class="font-rozha text-3xl sm:text-4xl text-gold-gradient mt-1">वर-वधु परिचय</h2>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Bride Card -->
+                <div class="tilt-card royal-card rounded-3xl p-6 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-royal-gold/20 border border-royal-gold flex items-center justify-center mx-auto mb-3 text-royal-goldLight text-xl">
+                        👰
+                    </div>
+                    <span class="inline-block text-xs font-bold tracking-wider px-3 py-1 rounded-full bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40 mb-2">
+                        वधु पक्ष (Bride)
+                    </span>
+                    <h3 class="font-rozha text-2xl sm:text-3xl text-royal-ivory mb-3">
+                        सौ. कां. इंजी. भारती <span class="text-lg text-royal-goldLight">(भूमि)</span>
+                    </h3>
+                    <div class="space-y-2 text-sm text-royal-cream/90 leading-relaxed">
+                        <p><strong class="text-royal-goldLight">सुपौत्री:</strong> श्रीमति हीराबाई – श्री तुलसीराम लोधी</p>
+                        <p><strong class="text-royal-goldLight">सुपुत्री:</strong> स्व. श्रीमति सरोज – भोगीराम लोधी</p>
+                        <p class="pt-2 border-t border-royal-gold/20 text-xs sm:text-sm">
+                            <strong class="text-royal-goldLight">निवासी:</strong> माँ हॉस्पिटल रोड, न्यू कॉलोनी, मोहनगिरि, विदिशा (म.प्र.) 464001
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Groom Card -->
+                <div class="tilt-card royal-card rounded-3xl p-6 text-center relative">
+                    <div class="w-12 h-12 rounded-full bg-royal-gold/20 border border-royal-gold flex items-center justify-center mx-auto mb-3 text-royal-goldLight text-xl">
+                        🤵
+                    </div>
+                    <span class="inline-block text-xs font-bold tracking-wider px-3 py-1 rounded-full bg-royal-gold/20 text-royal-goldLight border border-royal-gold/40 mb-2">
+                        वर पक्ष (Groom)
+                    </span>
+                    <h3 class="font-rozha text-2xl sm:text-3xl text-royal-ivory mb-3">
+                        चि. इंजी. शुभम <span class="text-lg text-royal-goldLight">(चेतन)</span>
+                    </h3>
+                    <div class="space-y-2 text-sm text-royal-cream/90 leading-relaxed">
+                        <p><strong class="text-royal-goldLight">सुपौत्र:</strong> स्व. श्रीमति भूरी – स्व. श्री बालकिशन जी लोधी</p>
+                        <p><strong class="text-royal-goldLight">सुपुत्र:</strong> श्रीमति विद्या – श्री वृन्दावन जी लोधी</p>
+                        <p class="pt-2 border-t border-royal-gold/20 text-xs sm:text-sm">
+                            <strong class="text-royal-goldLight">निवासी:</strong> नवीबाग, बैरसिया रोड, भोपाल (म.प्र.)
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Shloka Banner -->
+            <div class="mt-8 royal-card rounded-2xl p-4 sm:p-5 text-center border-l-4 border-r-4 border-royal-gold">
+                <p class="font-yatra text-royal-goldLight text-base sm:text-lg leading-relaxed">
+                    मंगलम् भगवान विष्णु, मंगलम् गरूड़ ध्वजः।<br>
+                    मंगलम् पुण्डरी कांक्षः, मंगलाय तनो हरिः॥
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. SHAGUN KE PAT / WEDDING TIMELINE -->
+        <section id="timeline" class="py-12 reveal">
+            <div class="text-center mb-10">
+                <span class="text-royal-gold text-xs tracking-widest uppercase font-semibold">WEDDING EVENTS</span>
+                <h2 class="font-rozha text-3xl sm:text-4xl text-gold-gradient mt-1">शगुन के पट / कार्यक्रम</h2>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <div class="relative border-l-2 border-royal-gold/50 ml-4 sm:ml-8 space-y-8 pl-6 sm:pl-8">
+                <!-- Day 1 -->
+                <div class="relative tilt-card royal-card rounded-2xl p-5">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-royal-goldLight shadow-[0_0_12px_#F3D87B] border-2 border-royal-deep"></div>
+                    <span class="inline-block text-xs font-bold bg-royal-gold text-royal-deep px-3 py-1 rounded-full mb-2">
+                        17 जनवरी 2027, रविवार
+                    </span>
+                    <p class="text-xs text-royal-goldLight/90 mb-2">(मिति पौष शुक्ल 9/10)</p>
+                    <h3 class="text-lg font-bold text-royal-ivory">श्री गणेश पूजन, तेल, माता पूजन, मेंहदी</h3>
+                    <p class="text-sm text-royal-cream/80 mt-1 flex items-center gap-1.5">
+                        <span>📍</span> निज निवास, विदिशा
+                    </p>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative tilt-card royal-card rounded-2xl p-5">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-royal-goldLight shadow-[0_0_12px_#F3D87B] border-2 border-royal-deep"></div>
+                    <span class="inline-block text-xs font-bold bg-royal-gold text-royal-deep px-3 py-1 rounded-full mb-2">
+                        18 जनवरी 2027, सोमवार
+                    </span>
+                    <p class="text-xs text-royal-goldLight/90 mb-2">(मिति पौष शुक्ल 11)</p>
+                    <h3 class="text-lg font-bold text-royal-ivory">मण्डपाच्छादन, हल्दी, प्रीतिभोज</h3>
+                    <p class="text-sm text-royal-goldLight font-medium mt-1">⏰ दोप. 12 बजे से</p>
+                    <p class="text-sm text-royal-cream/80 mt-1 flex items-center gap-1.5">
+                        <span>📍</span> निज निवास, विदिशा
+                    </p>
+                </div>
+
+                <!-- Day 3 (Main Wedding Day) -->
+                <div class="relative tilt-card royal-card rounded-2xl p-5 border-2 border-royal-gold/70 shadow-[0_0_25px_rgba(212,175,55,0.2)]">
+                    <div class="absolute -left-[33px] sm:-left-[41px] top-6 w-4 h-4 rounded-full bg-royal-goldLight shadow-[0_0_16px_#F3D87B] border-2 border-royal-deep"></div>
+                    <span class="inline-block text-xs font-bold bg-gradient-to-r from-royal-gold to-royal-goldLight text-royal-deep px-3 py-1 rounded-full mb-2">
+                        19 जनवरी 2027, मंगलवार (मुख्य दिवस)
+                    </span>
+                    <p class="text-xs text-royal-goldLight/90 mb-3">(मिति पौष शुक्ल 12)</p>
+                    
+                    <ul class="space-y-2.5 text-sm sm:text-base">
+                        <li class="flex justify-between items-center border-b border-royal-gold/20 pb-2">
+                            <span class="text-royal-ivory font-medium">गोद भराई</span>
+                            <span class="text-royal-goldLight font-semibold">सुबह 11 बजे</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-royal-gold/20 pb-2">
+                            <span class="text-royal-ivory font-medium">टीका फलदान</span>
+                            <span class="text-royal-goldLight font-semibold">दोप. 12 बजे</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-royal-gold/20 pb-2">
+                            <span class="text-royal-ivory font-medium">रिंग सेरेमनी</span>
+                            <span class="text-royal-goldLight font-semibold">दोप. 1 बजे</span>
+                        </li>
+                        <li class="flex justify-between items-center border-b border-royal-gold/20 pb-2">
+                            <span class="text-royal-ivory font-medium">बारात आगमन एवं पाणिग्रहण संस्कार</span>
+                            <span class="text-royal-goldLight text-xs">शुभ मुहूर्त</span>
+                        </li>
+                        <li class="flex flex-col sm:flex-row sm:justify-between sm:items-center pt-1">
+                            <span class="text-royal-ivory font-bold text-base">आशीर्वाद समारोह एवं स्वरूचि भोज</span>
+                            <span class="text-royal-goldLight font-semibold text-sm">शाम 7 बजे से आपके आगमन तक</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bus Note Banner -->
+            <div class="mt-8 bg-gradient-to-r from-royal-goldDark/30 via-royal-gold/20 to-royal-goldDark/30 border border-royal-gold/60 rounded-2xl p-4 flex items-start gap-3">
+                <span class="text-2xl flex-shrink-0">🚌</span>
+                <div>
+                    <h4 class="text-royal-goldLight font-bold text-sm mb-0.5">नोट:</h4>
+                    <p class="text-xs sm:text-sm text-royal-cream leading-relaxed">
+                        "हम सभी दिनांक 19 जनवरी मंगलवार को प्रातः 8 बजे बस द्वारा लीलावती मैरिज गार्डन भोपाल के लिए प्रस्थान करेंगे।"
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VENUE & CONTACT (विवाह स्थल एवं संपर्क) -->
+        <section id="venue" class="py-12 reveal">
+            <div class="text-center mb-8">
+                <span class="text-royal-gold text-xs tracking-widest uppercase font-semibold">VENUE & CONTACT</span>
+                <h2 class="font-rozha text-3xl sm:text-4xl text-gold-gradient mt-1">विवाह स्थल एवं संपर्क</h2>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <!-- Venue Card -->
+            <div class="tilt-card royal-card rounded-3xl p-6 sm:p-8 text-center mb-6">
+                <div class="w-14 h-14 mx-auto rounded-full bg-royal-gold/20 border border-royal-gold flex items-center justify-center text-2xl mb-3">
+                    🏛️
+                </div>
+                <h3 class="font-rozha text-2xl sm:text-3xl text-royal-goldLight">लीलावती मैरिज गार्डन</h3>
+                <p class="text-sm sm:text-base text-royal-cream/90 mt-2">
+                    लांबाखेड़ा बायपास, HP पेट्रोल पम्प के पास,<br>भोपाल (म.प्र.)
+                </p>
+
+                <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+                    <a href="https://maps.app.goo.gl/NDBPi5D8d2cAwwQYA" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-royal-goldDark via-royal-gold to-royal-goldLight text-royal-deep font-bold px-6 py-3 rounded-full shadow-lg hover:scale-105 transition-transform text-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                        <span>मैप पर लोकेशन देखें</span>
+                    </a>
+                    <button onclick="downloadICS()" class="inline-flex items-center justify-center gap-2 border border-royal-gold text-royal-goldLight font-semibold px-6 py-3 rounded-full hover:bg-royal-gold/10 transition-colors text-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>तारीख सेव करें</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sender, Farm & Contact Details (ONLY 2 Family Numbers) -->
+            <div class="royal-card rounded-3xl p-6 text-center space-y-4">
+                <div>
+                    <h4 class="text-royal-goldLight font-bold text-sm mb-1">प्रेषक: || लोधी परिवार ||</h4>
+                    <p class="text-sm text-royal-cream">
+                        श्रीमति हीराबाई – तुलसीराम लोधी<br>
+                        स्व. श्रीमति सरोज – भोगीराम लोधी<br>
+                        <span class="text-xs text-royal-cream/80">माँ हॉस्पिटल रोड, न्यू कॉलोनी, मोहनगिरि, विदिशा (म. प्र.) 464001</span>
+                    </p>
+                </div>
+                <div class="h-px w-2/3 mx-auto bg-royal-gold/20"></div>
+                <div>
+                    <h4 class="text-royal-goldLight font-bold text-sm mb-1">प्रतिष्ठान:</h4>
+                    <p class="text-sm text-royal-cream">लोधी कृषि फार्म, ग्राम-अम्बार, जिला-विदिशा (म. प्र.)</p>
+                </div>
+                <div class="h-px w-2/3 mx-auto bg-royal-gold/20"></div>
+                <div>
+                    <h4 class="text-royal-goldLight font-bold text-sm mb-2">संपर्क सूत्र:</h4>
+                    <div class="flex flex-wrap justify-center gap-3">
+                        <a href="tel:8109238767" class="inline-flex items-center gap-2 bg-royal-maroon/80 border border-royal-gold/50 text-royal-ivory px-4 py-2 rounded-full text-sm font-semibold hover:bg-royal-gold hover:text-royal-deep transition-colors">
+                            <span>📞</span> 8109238767
+                        </a>
+                        <a href="tel:9993184672" class="inline-flex items-center gap-2 bg-royal-maroon/80 border border-royal-gold/50 text-royal-ivory px-4 py-2 rounded-full text-sm font-semibold hover:bg-royal-gold hover:text-royal-deep transition-colors">
+                            <span>📞</span> 9993184672
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FAMILY LISTS (ALL 3 ACCORDIONS OPEN BY DEFAULT) -->
+        <section id="family" class="py-12 reveal">
+            <div class="text-center mb-8">
+                <span class="text-royal-gold text-xs tracking-widest uppercase font-semibold">WITH LOVE FROM</span>
+                <h2 class="font-rozha text-3xl sm:text-4xl text-gold-gradient mt-1">स्नेहिल परिवारजन</h2>
+                <div class="h-0.5 w-24 bg-gradient-to-r from-transparent via-royal-gold to-transparent mx-auto mt-2"></div>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Accordion 1: विनीत (OPEN by default) -->
+                <details open class="royal-accordion royal-card rounded-2xl overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between text-royal-goldLight font-bold text-base sm:text-lg border-b border-royal-gold/20">
+                        <span>विनीत</span>
+                        <span class="chevron transition-transform duration-300 text-sm">▼</span>
+                    </summary>
+                    <div class="p-5 space-y-3 text-sm leading-relaxed text-royal-cream">
+                        <p><strong class="text-royal-goldLight block sm:inline">दादी-दादाजी:</strong> श्रीमति हीराबाई – तुलसीराम लोधी, स्व. श्रीमति कुंवरबाई – बाबूलाल लोधी</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">मम्मी-पापा:</strong> स्व. श्रीमति सरोज – भोगीराम लोधी</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">चाची-चाचाजी:</strong> श्रीमति शारदा – महाराजसिंह लोधी</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">भाभी-भैया:</strong> श्रीमति पूजा – प्रदीप लोधी, श्रीमति स्वाति – श्रीकिशन लोधी</p>
+                    </div>
+                </details>
+
+                <!-- Accordion 2: स्वागताकांक्षी (OPEN by default) -->
+                <details open class="royal-accordion royal-card rounded-2xl overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between text-royal-goldLight font-bold text-base sm:text-lg border-b border-royal-gold/20">
+                        <span>स्वागताकांक्षी</span>
+                        <span class="chevron transition-transform duration-300 text-sm">▼</span>
+                    </summary>
+                    <div class="p-5 space-y-3 text-sm leading-relaxed text-royal-cream">
+                        <p><strong class="text-royal-goldLight block sm:inline">बुआ-फूफाजी:</strong> श्रीमति भागवती – श्री तुलाराम लोधी (ऐरन)</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">मामी-मामाजी:</strong> स्व. श्रीमति मानोबाई – श्री बिहारीलाल लोधी (गुलाबरी)</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">मौसी-मौसाजी:</strong> श्रीमति खुमनीबाई – श्री जसवंतसिंह लोधी (नादौर)</p>
+                        <p><strong class="text-royal-goldLight block sm:inline">दीदी-जीजाजी:</strong> श्रीमति पूजा – श्री चन्द्रेश लोधी (सीहोर), श्रीमति रचना – श्री इन्दरसिंह लोधी (विदिशा), श्रीमति प्रीती – डोंगरसिंह लोधी (तेवरी)</p>
+                    </div>
+                </details>
+
+                <!-- Accordion 3: दर्शनाभिलाषी (OPEN by default) -->
+                <details open class="royal-accordion royal-card rounded-2xl overflow-hidden">
+                    <summary class="px-5 py-4 flex items-center justify-between text-royal-goldLight font-bold text-base sm:text-lg border-b border-royal-gold/20">
+                        <span>दर्शनाभिलाषी</span>
+                        <span class="chevron transition-transform duration-300 text-sm">▼</span>
+                    </summary>
+                    <div class="p-5 text-sm leading-relaxed text-royal-cream text-center">
+                        चौखेलाल, प्रतापसिंह, कुंजीलाल, राधे, मनोहर, कल्याणसिंह, विष्णु, विक्रम, कल्लू, मलखान, महेन्द्र, कैलाश, तीरन, ब्रजेश, हेमराज एवं समस्त लोधी परिवार।
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- 6. BAL MANUHAR (बाल मनुहार) -->
+        <section class="py-6 reveal">
+            <div class="tilt-card rounded-3xl p-6 text-center bg-gradient-to-br from-royal-gold/20 via-royal-crimson/80 to-royal-maroon border border-royal-gold/60 shadow-lg relative overflow-hidden">
+                <span class="text-3xl mb-2 block">✨🥁✨</span>
+                <h3 class="font-yatra text-2xl text-royal-goldLight mb-2">बाल मनुहार</h3>
+                <p class="text-sm sm:text-base text-royal-ivory italic leading-relaxed">
+                    "ढोल मजीरा हो गया पुराना, अब है डीजे का जमाना,<br>
+                    मेरी बुआ/मौसी की शादी में जलूल से जलूल आना.."
+                </p>
+                <p class="mt-3 text-sm font-bold text-royal-goldLight tracking-wide">
+                    — सुयश, आयुश, ध्रुव, गौरी, प्रिशा
+                </p>
+            </div>
+        </section>
+
+        <!-- 7. 1-TAP WHATSAPP RSVP / BLESSING WALL -->
+        <section class="py-8 reveal">
+            <div class="royal-card rounded-3xl p-6 text-center">
+                <h3 class="font-rozha text-2xl text-gold-gradient mb-2">आशीर्वाद एवं शुभकामनाएं</h3>
+                <p class="text-xs sm:text-sm text-royal-cream/85 mb-4">अपनी उपस्थिति की पुष्टि करें या वर-वधु को शुभ आशीर्वाद भेजें:</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-3">
+                    <a href="https://wa.me/918109238767?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A4%BE%E0%A4%B0!%20%E0%A4%B9%E0%A4%AE%20%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%20%E0%A4%B8%E0%A4%82%E0%A4%97%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%AE%20%E0%A4%95%E0%A5%87%20%E0%A4%B6%E0%A5%81%E0%A4%AD%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%9C%E0%A4%B0%E0%A5%82%E0%A4%B0%20%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A4%BF%E0%A4%A4%20%E0%A4%B9%E0%A5%8B%E0%A4%82%E0%A4%97%E0%A5%87%E0%A5%A4%20%E2%9C%A8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-royal-goldDark via-royal-gold to-royal-goldLight text-royal-deep font-bold px-5 py-2.5 rounded-full text-sm hover:scale-105 transition-transform">
+                        <span>🙌</span> हम आ रहे हैं!
+                    </a>
+                    <a href="https://wa.me/918109238767?text=%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%E0%A5%80%20(%E0%A4%AD%E0%A5%82%E0%A4%AE%E0%A4%BF)%20%E0%A4%94%E0%A4%B0%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%AE%20(%E0%A4%9A%E0%A5%87%E0%A4%A4%E0%A4%A8)%20%E0%A4%95%E0%A5%8B%20%E0%A4%B6%E0%A5%81%E0%A4%AD%20%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E0%A4%95%E0%A5%80%20%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%95%20%E0%A4%B6%E0%A5%81%E0%A4%AD%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%8F%E0%A4%82%20%E0%A4%8F%E0%A4%B5%E0%A4%82%20%E0%A4%86%E0%A4%B6%E0%A5%80%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%A6!%20%F0%9F%8C%B8" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 border border-royal-gold text-royal-goldLight font-semibold px-5 py-2.5 rounded-full text-sm hover:bg-royal-gold/10 transition-colors">
+                        <span>🌸</span> हार्दिक शुभकामनाएं भेजें
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FOOTER & WHATSAPP SHARE -->
+        <footer class="mt-6 text-center pb-8 reveal">
+            <button onclick="shareOnWhatsApp()" class="inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold px-8 py-3.5 rounded-full shadow-[0_0_20px_rgba(37,211,102,0.4)] hover:scale-105 transition-transform text-sm sm:text-base">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12 0 2.625.846 5.059 2.284 7.033l-1.487 5.424 5.565-1.46c1.908 1.258 4.19 1.999 6.638 1.999 6.627 0 12-5.373 12-12s-5.373-12-12-12z"/>
+                </svg>
+                <span>WhatsApp पर शेयर करें</span>
+            </button>
+
+            <p class="text-xs text-royal-cream/60 mt-8">
+                आपकी उपस्थिति हमारे उत्सव को यादगार बनाएगी।<br>
+                || लोधी परिवार ||
+            </p>
+        </footer>
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        // 0. OPENING CURTAIN & SOFT WEB AUDIO CHIME
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicInterval = null;
+
+        function playGentleChime() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+                notes.forEach((freq, i) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.value = freq;
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime + i * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + i * 0.15 + 0.05);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.15 + 1.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(audioCtx.currentTime + i * 0.15);
+                    osc.stop(audioCtx.currentTime + i * 0.15 + 1.3);
+                });
+            } catch (e) {}
+        }
+
+        function toggleMusic() {
+            const btn = document.getElementById('music-btn');
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                btn.innerText = '🎵';
+                playGentleChime();
+                musicInterval = setInterval(playGentleChime, 4500);
+            } else {
+                isMusicPlaying = false;
+                btn.innerText = '🔇';
+                clearInterval(musicInterval);
+            }
+        }
+
+        function openInvitation() {
+            document.getElementById('opening-curtain').classList.add('opened');
+            playGentleChime();
+        }
+
+        // 0b. AUTO-SCROLL ("कहानी देखें")
+        let autoScrollTimer = null;
+        function toggleAutoScroll() {
+            const icon = document.getElementById('auto-scroll-icon');
+            const text = document.getElementById('auto-scroll-text');
+            if (autoScrollTimer) {
+                clearInterval(autoScrollTimer);
+                autoScrollTimer = null;
+                icon.innerText = '▶';
+                text.innerText = 'कहानी देखें';
+            } else {
+                icon.innerText = '⏸';
+                text.innerText = 'रुकें';
+                autoScrollTimer = setInterval(() => {
+                    window.scrollBy(0, 1.5);
+                    if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight - 5) {
+                        clearInterval(autoScrollTimer);
+                        autoScrollTimer = null;
+                        icon.innerText = '▶';
+                        text.innerText = 'कहानी देखें';
+                    }
+                }, 20);
+            }
+        }
+
+        // 0c. TOP SCROLL PROGRESS BAR
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        });
+
+        // 0d. SCRATCH-TO-REVEAL DATE CARD
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const sCtx = scratchCanvas.getContext('2d');
+        let isScratching = false;
+
+        function initScratchCard() {
+            const rect = scratchCanvas.parentElement.getBoundingClientRect();
+            scratchCanvas.width = rect.width;
+            scratchCanvas.height = rect.height;
+
+            const grad = sCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+            grad.addColorStop(0, '#9A7B1C');
+            grad.addColorStop(0.5, '#F3D87B');
+            grad.addColorStop(1, '#B88E1F');
+            sCtx.fillStyle = grad;
+            sCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+            sCtx.fillStyle = '#240106';
+            sCtx.font = 'bold 16px "Noto Sans Devanagari", sans-serif';
+            sCtx.textAlign = 'center';
+            sCtx.textBaseline = 'middle';
+            sCtx.fillText('यहाँ खुरचें (Scratch Here) ✨', scratchCanvas.width / 2, scratchCanvas.height / 2);
+        }
+
+        function scratchAt(x, y) {
+            sCtx.globalCompositeOperation = 'destination-out';
+            sCtx.beginPath();
+            sCtx.arc(x, y, 22, 0, Math.PI * 2);
+            sCtx.fill();
+        }
+
+        function revealDate() {
+            scratchCanvas.style.transition = 'opacity 0.6s ease';
+            scratchCanvas.style.opacity = '0';
+            setTimeout(() => { scratchCanvas.style.display = 'none'; }, 600);
+        }
+
+        function getPos(e) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return { x: clientX - rect.left, y: clientY - rect.top };
+        }
+
+        scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; const p = getPos(e); scratchAt(p.x, p.y); });
+        scratchCanvas.addEventListener('mousemove', (e) => { if (!isScratching) return; const p = getPos(e); scratchAt(p.x, p.y); });
+        window.addEventListener('mouseup', () => { isScratching = false; });
+
+        scratchCanvas.addEventListener('touchstart', (e) => { isScratching = true; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+        scratchCanvas.addEventListener('touchmove', (e) => { if (!isScratching) return; const p = getPos(e); scratchAt(p.x, p.y); }, { passive: true });
+        window.addEventListener('touchend', () => { isScratching = false; });
+
+        // 1. LIVE COUNTDOWN TIMER (January 19, 2027, 11:00 AM IST)
+        const targetDate = new Date("Jan 19, 2027 11:00:00 GMT+0530").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("minutes").innerText = "00";
+                document.getElementById("seconds").innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. SCROLL REVEAL ANIMATION
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // 3. INTERACTIVE 3D TILT EFFECT ON CARDS
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.01, 1.01, 1.01)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+            });
+        });
+
+        // 4. WHATSAPP SHARE
+        function shareOnWhatsApp() {
+            const text = encodeURIComponent(
+                "॥ श्री गणेशाय नमः ॥\n\n" +
+                "लोधी परिवार का स्नेहिल आमंत्रण\n" +
+                "✨ शुभ विवाह ✨\n" +
+                "सौ. कां. इंजी. भारती (भूमि) संग चि. इंजी. शुभम (चेतन)\n" +
+                "📅 मंगलवार, 19 जनवरी 2027\n" +
+                "📍 लीलावती मैरिज गार्डन, लांबाखेड़ा बायपास, भोपाल (म.प्र.)\n\n" +
+                "पूरा डिजिटल कार्ड देखें:\n" + window.location.href
+            );
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        // 5. DOWNLOAD .ICS CALENDAR EVENT
+        function downloadICS() {
+            const icsContent = [
+                "BEGIN:VCALENDAR",
+                "VERSION:2.0",
+                "PRODID:-//Bharti Shubham Wedding//HI",
+                "BEGIN:VEVENT",
+                "DTSTART:20270119T053000Z",
+                "DTEND:20270119T163000Z",
+                "SUMMARY:भारती (भूमि) संग शुभम (चेतन) - शुभ विवाह",
+                "DESCRIPTION:लोधी परिवार का स्नेहिल आमंत्रण। गोद भराई 11 AM, टीका फलदान 12 PM, रिंग सेरेमनी 1 PM, आशीर्वाद समारोह एवं स्वरूचि भोज 7 PM।",
+                "LOCATION:लीलावती मैरिज गार्डन, लांबाखेड़ा बायपास, HP पेट्रोल पम्प के पास, भोपाल (म.प्र.)",
+                "END:VEVENT",
+                "END:VCALENDAR"
+            ].join("\r\n");
+
+            const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "Bharti_Shubham_Wedding.ics";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // 6. THREE.JS 3D FLOATING GOLDEN PARTICLES
+        window.onload = function() {
+            initScratchCard();
+
+            const canvas = document.getElementById('bg-canvas');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            const particleCount = 120;
+            const geometry = new THREE.BufferGeometry();
+            const positions = new Float32Array(particleCount * 3);
+            const speeds = [];
+
+            for (let i = 0; i < particleCount; i++) {
+                positions[i * 3] = (Math.random() - 0.5) * 14;
+                positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
+                positions[i * 3 + 2] = (Math.random() - 0.5) * 8;
+                speeds.push(0.002 + Math.random() * 0.005);
+            }
+
+            geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+
+            const material = new THREE.PointsMaterial({
+                color: 0xF3D87B,
+                size: 0.08,
+                transparent: true,
+                opacity: 0.75,
+                blending: THREE.AdditiveBlending
+            });
+
+            const particles = new THREE.Points(geometry, material);
+            scene.add(particles);
+
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                const posArray = particles.geometry.attributes.position.array;
+                for (let i = 0; i < particleCount; i++) {
+                    posArray[i * 3 + 1] += speeds[i];
+                    if (posArray[i * 3 + 1] > 7) {
+                        posArray[i * 3 + 1] = -7;
+                    }
+                }
+                particles.geometry.attributes.position.needsUpdate = true;
+                particles.rotation.y += 0.0008;
+                renderer.render(scene, camera);
+            }
+            animate();
+        };
+    </script>
+</body>
+</html>
